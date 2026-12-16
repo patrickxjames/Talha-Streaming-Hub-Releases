@@ -1,5 +1,3 @@
-Native in-app updater for future versions: after the user chooses Update now, the APK downloads directly in the app with progress, is checked against the official release digest, app ID, version and pinned signing certificate, and is submitted to Android's PackageInstaller. Android may require installation-source permission or confirmation, and Play Protect stays active.
+Player loading patch. Talha Streaming Hub now keeps its opaque native loading screen while the reported embedded loading labels are visible. The known embed's read-only public-UI readiness signal is required before revealing the player. A visible play control, ready video or interactive child player releases the cover. The provider's content, controls and resources are unchanged. A manual fallback is available if an unfamiliar player state persists.
 
-v1.2.2 itself must be installed once using the previous updater or official APK. Later updates use the new flow. The embedded video provider's internal playback position and branding are not changed; an authorized playback-time interface is required.
-
-Signed with the same Talha Streaming Hub release key.
+Includes the previous verified native updater. Signed with the same app signing certificate.
