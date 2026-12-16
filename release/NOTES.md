@@ -1,10 +1,10 @@
-# Talha Streaming Hub v1.2.5
+# Talha Streaming Hub v1.2.6 — rollback to v1.2.4
 
-- Automatically requests landscape orientation when the player is ready.
-- Requests playback once when a visible supported Play control is ready. Manual playback remains available when the embedded provider requires interaction.
-- Native loading screen and player readiness checks retained.
-- Only Internet permission; safe browsing and TLS validation retained.
-- Signed with the same release certificate for in-place Android updates.
-- Updates use the official release page and Android's normal installation confirmation.
+- Restores the v1.2.4 app behavior exactly.
+- Removes the v1.2.5 automatic landscape rotation and autoplay changes.
+- Preserves the native loading screen and manual playback.
+- Retains the v1.2.4 Internet-only permission and security settings.
+- Versions are incremented for a normal in-place Android update.
+- Signed with the same original release certificate.
 
-For Play Protect's recommended scan, select Scan app and follow Google's result.
+Choose Scan app if Play Protect recommends a scan.
