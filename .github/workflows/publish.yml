@@ -1,0 +1,47 @@
+name: Publish verified Talha APK
+on:
+  push:
+    branches: [main]
+    paths: ['release/version.txt', 'release/*.apk', 'release/SHA256SUMS.txt']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: talha-public-release
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate package and signature
+        shell: bash
+        run: |
+          set -euo pipefail
+          tag=$(tr -d '\r\n' < release/version.txt)
+          [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          apk="Talha_Streaming_Hub_$tag.apk"
+          test -f "release/$apk"
+          (cd release && sha256sum -c SHA256SUMS.txt)
+          tools="$ANDROID_HOME/build-tools/35.0.0"
+          if [ ! -x "$tools/apksigner" ]; then sdkmanager 'build-tools;35.0.0'; fi
+          "$tools/apksigner" verify --verbose --print-certs "release/$apk" | tee /tmp/talha-signature.txt
+          grep -F 'Signer #1 certificate SHA-256 digest: b17f2947197c71cfc91eeee64cec5d215d228a00e6deefb82426fa4ae38f924a' /tmp/talha-signature.txt
+          "$tools/aapt" dump badging "release/$apk" | tee /tmp/talha-package.txt
+          grep -F "package: name='com.talha.streaminghub'" /tmp/talha-package.txt
+          grep -F "versionName='${tag#v}'" /tmp/talha-package.txt
+      - name: Publish stable release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          tag=$(tr -d '\r\n' < release/version.txt)
+          apk="Talha_Streaming_Hub_$tag.apk"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "Version already exists; refusing to replace a released APK."
+            exit 1
+          fi
+          gh release create "$tag" "release/$apk" "release/SHA256SUMS.txt" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Talha Streaming Hub $tag" --notes-file release/NOTES.md --latest
+          gh release view "$tag" --json tagName,isDraft,isPrerelease,assets,url
