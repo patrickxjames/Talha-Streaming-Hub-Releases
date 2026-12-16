@@ -1,3 +1,10 @@
-Player loading patch. Talha Streaming Hub now keeps its opaque native loading screen while the reported embedded loading labels are visible. The known embed's read-only public-UI readiness signal is required before revealing the player. A visible play control, ready video or interactive child player releases the cover. The provider's content, controls and resources are unchanged. A manual fallback is available if an unfamiliar player state persists.
+# Talha Streaming Hub v1.2.5
 
-Includes the previous verified native updater. Signed with the same app signing certificate.
+- Automatically requests landscape orientation when the player is ready.
+- Requests playback once when a visible supported Play control is ready. Manual playback remains available when the embedded provider requires interaction.
+- Native loading screen and player readiness checks retained.
+- Only Internet permission; safe browsing and TLS validation retained.
+- Signed with the same release certificate for in-place Android updates.
+- Updates use the official release page and Android's normal installation confirmation.
+
+For Play Protect's recommended scan, select Scan app and follow Google's result.
