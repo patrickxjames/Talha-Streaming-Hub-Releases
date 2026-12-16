@@ -1,5 +1,5 @@
-Player loading transition patch. The app waits for the outer embedded player document's load event and rechecks the frame before showing it; an iframe replacement returns the app to its native loading screen.
+Native in-app updater for future versions: after the user chooses Update now, the APK downloads directly in the app with progress, is checked against the official release digest, app ID, version and pinned signing certificate, and is submitted to Android's PackageInstaller. Android may require installation-source permission or confirmation, and Play Protect stays active.
 
-Embedded player interface, branding and video readiness are controlled by the provider. This update does not alter the provider's own controls or internal splash screen.
+v1.2.2 itself must be installed once using the previous updater or official APK. Later updates use the new flow. The embedded video provider's internal playback position and branding are not changed; an authorized playback-time interface is required.
 
-This APK is signed with the same release certificate as v1.2.0. Android's normal installation confirmation is required.
+Signed with the same Talha Streaming Hub release key.
