@@ -45,20 +45,3 @@ jobs:
           fi
           gh release create "$tag" "release/$apk" "release/SHA256SUMS.txt" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Talha Streaming Hub $tag" --notes-file release/NOTES.md --latest
           gh release view "$tag" --json tagName,isDraft,isPrerelease,assets,url
-
-      - name: Remove superseded releases requested by the repository owner
-        env:
-          GH_TOKEN: ${{ github.token }}
-        shell: bash
-        run: |
-          set -euo pipefail
-          tag=$(tr -d '\r\n' < release/version.txt)
-          if [[ "$tag" != "v1.2.6" ]]; then exit 0; fi
-          latest=$(gh release view --repo "$GITHUB_REPOSITORY" --json tagName --jq .tagName)
-          [[ "$latest" == "$tag" ]]
-          for old in v1.2.1 v1.2.2 v1.2.3 v1.2.5; do
-            if gh release view "$old" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-              gh release delete "$old" --repo "$GITHUB_REPOSITORY" --cleanup-tag --yes
-            fi
-          done
-          gh release list --repo "$GITHUB_REPOSITORY" --limit 100 --json tagName,isDraft,isPrerelease
