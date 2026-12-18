@@ -1,11 +1,10 @@
-# Talha Streaming Hub v1.2.8
+# Talha Streaming Hub v1.2.9
 
-- Premium glass UI, aurora background, floating navigation, elevated movie posters and 3D touch feedback.
-- Staggered card entrances and native animated orbital loader, with reduced-motion support.
-- Automatic foreground release checks and a non-interrupting update indicator.
-- Approved-source failover and owner-managed domain migration configuration.
-- Removes the manual Show player bypass and retains the native readiness cover.
-- No new independent streaming providers are configured.
-- Internet permission only; Android verifies and handles APK installation.
+- Faster event-driven detection of a returning player loading screen during audio/language changes.
+- Native loading cover in normal and fullscreen playback, with a stable-readiness recheck before revealing the player.
+- Stale readiness callbacks can no longer uncover a player that has begun loading again.
+- Provider audio controls and manual playback are unchanged.
+- Retains v1.2.8 premium native UI, approved-source policies and passive release checks.
+- Internet permission only, signed with the same Android update certificate.
 
-An update indicator leads to the official GitHub release on user action. For Play Protect's recommended scan, select Scan app and follow Google's result.
+Automated build and transition tests pass. Actual provider behavior can vary by device and player. Existing v1.2.8 installations show an update indicator in the header on a successful release check; Android retains installation confirmation.
